@@ -40,6 +40,42 @@ if (!reduced && window.matchMedia('(pointer: fine)').matches) {
   });
 }
 
+// Marquee strips: one half must be at least as wide as the viewport,
+// then that half is duplicated so translateX(-50%) loops without a gap.
+const marqueeOriginal = new WeakMap();
+function fillMarquees() {
+  let waiting = false;
+  document.querySelectorAll('.marquee').forEach((marquee) => {
+    const track = marquee.querySelector('.marquee-track');
+    const unit = track?.querySelector('span');
+    if (!track || !unit) return;
+    const target = marquee.clientWidth;
+    if (target < 8) { waiting = true; return; }
+    if (!marqueeOriginal.has(track)) marqueeOriginal.set(track, unit.cloneNode(true));
+    const seed = marqueeOriginal.get(track).cloneNode(true);
+    track.replaceChildren(seed);
+    let guard = 0;
+    while (track.scrollWidth < target && guard < 24) {
+      track.appendChild(seed.cloneNode(true));
+      guard += 1;
+    }
+    const half = track.children.length;
+    for (let i = 0; i < half; i++) track.appendChild(track.children[i].cloneNode(true));
+  });
+  return waiting;
+}
+function fillMarqueesWhenReady() {
+  if (fillMarquees()) requestAnimationFrame(fillMarqueesWhenReady);
+}
+fillMarqueesWhenReady();
+document.fonts?.ready.then(fillMarqueesWhenReady);
+window.addEventListener('load', fillMarqueesWhenReady);
+let marqueeResize = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(marqueeResize);
+  marqueeResize = setTimeout(fillMarqueesWhenReady, 150);
+}, { passive: true });
+
 // Let the 3D scene react to terminal commands — pass the command through
 // so the scene can answer differently (top surges, uptime breathes, ...).
 const terminalInput = document.getElementById('terminal-input');

@@ -683,7 +683,8 @@ body[data-scene="flow"] .flow3d {
   margin: 24px 0;
 }
 .marquee-track {
-  display: inline-flex;
+  display: flex;
+  width: max-content;
   white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 13px;
@@ -692,6 +693,7 @@ body[data-scene="flow"] .flow3d {
   color: var(--text-dim);
   opacity: 0.8;
 }
+.marquee-track span { flex: none; }
 
 /* Contact: open channel. */
 .channel-status {
@@ -725,7 +727,7 @@ body[data-scene="flow"] .flow3d {
   .fade-up.visible .skill:nth-child(1)::after, .fade-up.visible .skill:nth-child(2)::after, .fade-up.visible .skill:nth-child(3)::after { transition-delay: 0.5s; }
   .fade-up.visible .skill:nth-child(4)::after, .fade-up.visible .skill:nth-child(5)::after, .fade-up.visible .skill:nth-child(6)::after { transition-delay: 0.7s; }
   .fade-up.visible .skill:nth-child(n+7)::after { transition-delay: 0.9s; }
-  .marquee-track { animation: marquee 30s linear infinite; }
+  .marquee-track { animation: marquee 45s linear infinite; }
 }
 @keyframes drawStroke { to { stroke-dashoffset: 0; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
