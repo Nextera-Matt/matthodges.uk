@@ -1,11 +1,9 @@
-/* ===== Scene router — per-page 3D backgrounds =====
- * One fixed canvas, one scene per page type, chosen by body[data-scene]:
- * flow (home), rack (projects), console (tools), runbook (services),
- * timeline (CV). Scenes are procedural Three.js in js/scenes/; body[data-model]
- * is reserved for a future GLTF that can replace a scene if it earns its place.
- * Progressive enhancement: needs WebGL + CDN import, otherwise the CSS
- * fallback stays. Reduced motion renders one static frame. DPR is capped
- * and the loop pauses while the tab is hidden.
+/* ===== Scene router — per-page backgrounds =====
+ * One fixed canvas, one scene per page type, chosen by body[data-scene].
+ * Home (flow) is a 2D signal field in atmosphere.js. The other pages stay
+ * procedural Three.js in js/scenes/. Progressive enhancement: if WebGL or
+ * the CDN import fails, the CSS fallback stays. Reduced motion renders one
+ * static frame. DPR is capped and the loop pauses while the tab is hidden.
  */
 
 const canvas = document.getElementById('flow3d');
@@ -13,7 +11,17 @@ if (!canvas) throw new Error('no canvas');
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = window.matchMedia('(pointer: coarse)').matches;
+const requested = document.body.dataset.scene || 'flow';
 
+if (requested === 'flow') {
+  document.body.dataset.sceneActive = 'flow';
+  const { startAtmosphere } = await import('./atmosphere.js');
+  startAtmosphere(canvas, { reduced, coarse });
+} else {
+await startThreeScene();
+}
+
+async function startThreeScene() {
 const THREE = await import('three');
 
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
@@ -30,8 +38,7 @@ const LOADERS = {
 // Per-scene canvas opacity so foreground text stays readable.
 const DIMS = { flow: 0.9, rack: 0.55, console: 0.5, runbook: 0.5, timeline: 0.45 };
 
-const requested = document.body.dataset.scene || 'flow';
-const sceneName = LOADERS[requested] ? requested : 'flow';
+const sceneName = LOADERS[requested] ? requested : 'rack';
 document.body.dataset.sceneActive = sceneName;
 
 const ctx = {
@@ -98,3 +105,4 @@ function tick() {
   staticFrameRendered = true;
 }
 tick();
+}

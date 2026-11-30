@@ -496,6 +496,25 @@ body.has-3d .flow3d { opacity: var(--flow-dim, 0.85); }
     radial-gradient(ellipse 45% 40% at 20% 75%, rgba(6, 182, 212, 0.12), transparent 70%);
 }
 body.has-3d .hero-fallback { display: none; }
+
+/* Homepage field — the same green/cyan wash as the rest of the site, drifting slowly. */
+body[data-scene="flow"] .bg-grid { opacity: 0.38; }
+body[data-scene="flow"] .scanlines { opacity: 0.22; }
+.signal-wash {
+  position: fixed; inset: -8%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 36% at 78% 16%, rgba(74, 156, 106, 0.16), transparent 70%),
+    radial-gradient(ellipse 36% 32% at 16% 84%, rgba(6, 182, 212, 0.12), transparent 70%);
+  animation: signal-drift 26s ease-in-out infinite alternate;
+}
+@keyframes signal-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-2%, 1.5%, 0); }
+}
+body[data-scene="flow"] .flow3d {
+  -webkit-mask-image: radial-gradient(ellipse 46% 42% at 30% 40%, transparent 0%, #000 76%);
+  mask-image: radial-gradient(ellipse 46% 42% at 30% 40%, transparent 0%, #000 76%);
+}
 .scroll-progress {
   position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 200;
   background: linear-gradient(90deg, var(--brand), var(--accent));
@@ -532,6 +551,7 @@ body.has-3d .hero-fallback { display: none; }
 @media (max-width: 700px) { .hud { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .flow3d { display: none; }
+  .signal-wash { animation: none; }
   .scroll-progress { display: none; }
   .scanlines { display: none; }
 }
