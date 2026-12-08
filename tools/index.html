@@ -12,9 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body data-scene="console">
+<body data-scene="flow">
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="signal-wash" aria-hidden="true"></div>
   <canvas id="flow3d" class="flow3d" aria-hidden="true"></canvas>
   <div class="hero-fallback" aria-hidden="true"></div>
 
@@ -47,7 +49,7 @@
 
     <section class="container">
       <div class="section-header fade-up"><h2>Live tools</h2></div>
-      <div class="projects-grid stagger" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+      <div class="projects-grid stagger" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));">
         <a href="/tools/ip-lookup" class="project-card">
           <div class="project-thumb" style="background: linear-gradient(135deg, var(--brand), #06b6d4); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">IP Lookup</div>
           <div class="project-body">
@@ -82,7 +84,7 @@
         <h2>Simulated walkthroughs</h2>
         <p>These need real infrastructure to do anything - can't safely expose that publicly, so here's exactly what a real run looks like.</p>
       </div>
-      <div class="projects-grid stagger" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+      <div class="projects-grid stagger" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));">
         <a href="/tools/zabbix-automation" class="project-card">
           <div class="project-thumb" style="background: linear-gradient(135deg, #cc2936, #7f1d1d); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">Zabbix Setup</div>
           <div class="project-body">
@@ -128,13 +130,10 @@
 
   <script src="/js/main.js"></script>
   <script src="/js/motion.js"></script>
-  <script type="importmap">
-    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
-  </script>
   <script type="module">
-    // Progressive enhancement: if WebGL/CDN fails, the CSS fallback stays.
+    // Same signal field on every page. If the canvas fails, the CSS wash stays.
     try { await import('/js/flow3d.js'); document.body.classList.add('has-3d'); }
-    catch (err) { console.warn('3D disabled:', err?.message || err); }
+    catch (err) { console.warn('flow field disabled:', err?.message || err); }
   </script>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>

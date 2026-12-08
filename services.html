@@ -21,9 +21,11 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body data-scene="runbook">
+<body data-scene="flow">
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="signal-wash" aria-hidden="true"></div>
   <canvas id="flow3d" class="flow3d" aria-hidden="true"></canvas>
   <div class="hero-fallback" aria-hidden="true"></div>
 
@@ -199,13 +201,10 @@
 
   <script src="/js/main.js"></script>
   <script src="/js/motion.js"></script>
-  <script type="importmap">
-    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
-  </script>
   <script type="module">
-    // Progressive enhancement: if WebGL/CDN fails, the CSS fallback stays.
+    // Same signal field on every page. If the canvas fails, the CSS wash stays.
     try { await import('/js/flow3d.js'); document.body.classList.add('has-3d'); }
-    catch (err) { console.warn('3D disabled:', err?.message || err); }
+    catch (err) { console.warn('flow field disabled:', err?.message || err); }
   </script>
 </body>
 </html>
