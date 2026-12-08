@@ -23,15 +23,16 @@ if (bootEl && !reduced) {
   if (skip) {
     bootEl.remove();
   } else {
+    bootEl.classList.add('is-active');
     const lines = [
       ['$ matt-portfolio --boot', ''],
-      ['flow field', document.body.classList.contains('has-3d') ? 'webgl' : 'css fallback'],
+      ['flow field', document.body.classList.contains('has-3d') ? 'canvas' : 'css fallback'],
       ['motion', window.matchMedia('(pointer: fine)').matches ? 'tilt + scroll' : 'touch mode'],
       ['terminal', document.getElementById('terminal-input') ? 'ready' : 'missing'],
     ];
-    // has-3d lands async (CDN import); re-check at print time.
+    // has-3d lands async; re-check at print time.
     setTimeout(() => {
-      lines[1][1] = document.body.classList.contains('has-3d') ? 'webgl' : 'css fallback';
+      lines[1][1] = document.body.classList.contains('has-3d') ? 'canvas' : 'css fallback';
       lines.forEach(([k, v], i) => {
         setTimeout(() => {
           if (!bootLog.isConnected) return;

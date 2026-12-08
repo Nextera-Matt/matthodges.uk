@@ -20,9 +20,11 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body data-scene="rack" data-tone="pipeline">
+<body data-scene="flow">
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="signal-wash" aria-hidden="true"></div>
   <canvas id="flow3d" class="flow3d" aria-hidden="true"></canvas>
   <div class="hero-fallback" aria-hidden="true"></div>
 
@@ -85,7 +87,7 @@
       <section class="card fade-up" id="uptime-kuma">
         <h2>Uptime Kuma</h2>
         <p style="color: var(--text-dim); margin: 0 0 16px;">Containerised external monitoring that gives me the outside-in view Zabbix can't. If my Zabbix server goes down, Kuma catches it from a different vantage point.</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin: 16px 0;">
           <figure>
             <img src="/images/projects/uptime_kuma.png" alt="Uptime Kuma dashboard" style="width: 100%; border-radius: var(--radius); border: 1px solid var(--border);" loading="lazy">
             <figcaption style="color: var(--text-dim); font-size: 14px; margin-top: 8px;">HTTP/TCP/ICMP checks and response times.</figcaption>
@@ -105,7 +107,7 @@
       <section class="card fade-up" id="wireguard">
         <h2>WireGuard VPN</h2>
         <p style="color: var(--text-dim); margin: 0 0 16px;">WireGuard server with a web UI for managing peers. I use this to access internal services securely and to test VPN configurations before recommending them to customers.</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin: 16px 0;">
           <figure>
             <img src="/images/projects/wireguard_ui.png" alt="WireGuard UI peer list" style="width: 100%; border-radius: var(--radius); border: 1px solid var(--border);" loading="lazy">
             <figcaption style="color: var(--text-dim); font-size: 14px; margin-top: 8px;">Peer management with QR code and config download.</figcaption>
@@ -158,13 +160,10 @@
 
   <script src="/js/main.js"></script>
   <script src="/js/motion.js"></script>
-  <script type="importmap">
-    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
-  </script>
   <script type="module">
-    // Progressive enhancement: if WebGL/CDN fails, the CSS fallback stays.
+    // Same signal field on every page. If the canvas fails, the CSS wash stays.
     try { await import('/js/flow3d.js'); document.body.classList.add('has-3d'); }
-    catch (err) { console.warn('3D disabled:', err?.message || err); }
+    catch (err) { console.warn('flow field disabled:', err?.message || err); }
   </script>
 </body>
 </html>

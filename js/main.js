@@ -203,8 +203,8 @@ if (terminalInput && terminalOutput && terminal) {
       '  <span class="terminal-highlight">whoami</span>     - About me',
       '  <span class="terminal-highlight">skills</span>     - Tech stack',
       '  <span class="terminal-highlight">projects</span>   - Featured work',
-      '  <span class="terminal-highlight">stats</span>      - Production metrics',
-      '  <span class="terminal-highlight">top</span>        - Running services',
+      '  <span class="terminal-highlight">stats</span>      - THG outcomes',
+      '  <span class="terminal-highlight">top</span>        - THG systems (past)',
       '  <span class="terminal-highlight">contact</span>    - Get in touch',
       '  <span class="terminal-highlight">uptime</span>     - Session uptime',
       '  <span class="terminal-highlight">fortune</span>    - Infrastructure wisdom',
@@ -216,18 +216,17 @@ if (terminalInput && terminalOutput && terminal) {
     whoami: () => [
       'Matt Hodges',
       '\u251C\u2500 Role: Systems Administrator at Fixter',
-      '\u251C\u2500 Location: United Kingdom',
-      '\u251C\u2500 Focus: Linux, automation, access, reliability',
+      '\u251C\u2500 Location: Manchester, UK',
+      '\u251C\u2500 Focus: hosting, Linux administration, L3 support',
       '\u2514\u2500 Previously: Cloud & Infrastructure Engineer, THG Ingenuity'
     ],
     skills: () => [
-      'Tech Stack:',
-      '\u251C\u2500 Systems:    Linux (RHEL, Rocky, AlmaLinux, Ubuntu), cPanel/WHM',
-      '\u251C\u2500 Monitoring: Zabbix, Nagios, Grafana, VictorOps',
-      '\u251C\u2500 Automation: Ansible, StackStorm, Bash, Python, PHP',
-      '\u251C\u2500 Platforms:  VMware, vCloud Director, OpenStack',
-      '\u251C\u2500 Networking: DNS, SSL/TLS, iptables, nftables',
-      '\u2514\u2500 Tools:      Git, Docker, Nginx, Apache, SQLite'
+      'Skills:',
+      '\u251C\u2500 Linux:     Linux, cPanel/WHM, hosting support',
+      '\u251C\u2500 Network:   Networking, DNS, SSL/TLS',
+      '\u251C\u2500 Infra:     Git, Terraform, CI/CD, AWS',
+      '\u251C\u2500 Scripting: Bash, Python, Ansible, Zabbix',
+      '\u2514\u2500 Admin:     Jamf, Apple Business Manager, Google Workspace, Jira Service Management'
     ],
     projects: () => [
       'Featured Projects:',
@@ -239,26 +238,26 @@ if (terminalInput && terminalOutput && terminal) {
       'Run: <span class="terminal-highlight">open projects</span> to view all'
     ],
     stats: () => [
-      '<span class="terminal-highlight">Production Metrics:</span>',
+      '<span class="terminal-highlight">THG Ingenuity, to March 2026:</span>',
       '',
-      '  Servers automated       <span class="terminal-success">500+</span>',
-      '  Ticketing platforms      <span class="terminal-success">3</span> (ICS, VPS, Zoho)',
-      '  VIP clients monitored    <span class="terminal-success">19</span>',
-      '  Callout tiers            <span class="terminal-success">4</span> (VIP, Priority, Keyword, Watched)',
-      '  Cache performance        <span class="terminal-success">40x</span> improvement',
-      '  DR replication           <span class="terminal-success">60s</span> (LON \u2194 SLC)',
-      '  OOH incidents/week       <span class="terminal-success">5-10</span>'
+      '  Zabbix onboarding        <span class="terminal-success">1-2 hours to ~5 minutes</span>',
+      '  Servers                  <span class="terminal-success">500+</span>',
+      '  Modern OS failures       <span class="terminal-success">zero</span> (Rocky 9, AlmaLinux 9)',
+      '  Dashboard load           <span class="terminal-success">2-5s to under 50ms</span> (~40x)',
+      '  Ticket systems           <span class="terminal-success">3</span>',
+      '  VIP clients              <span class="terminal-success">19</span>',
+      '  OOH incidents/week       <span class="terminal-success">5-10</span>',
+      '  Escalation tiers         <span class="terminal-success">4</span>',
+      '  DR replication           <span class="terminal-success">60 seconds</span> (two data centres)'
     ],
     top: () => [
-      '<span class="terminal-highlight">PID   SERVICE                  STATE      UPTIME</span>',
-      '001   support-dashboard        <span class="terminal-success">RUNNING</span>    456d 12h',
-      '002   vip-callout-automation   <span class="terminal-success">RUNNING</span>    389d 08h',
-      '003   zabbix-agent-deployer    <span class="terminal-success">RUNNING</span>    312d 15h',
-      '004   dr-replication (LON\u2192SLC) <span class="terminal-success">RUNNING</span>    290d 03h',
-      '005   mailchimp-comms          <span class="terminal-success">RUNNING</span>    245d 19h',
-      '006   zoho-salesiq-bot         <span class="terminal-success">RUNNING</span>    198d 07h',
+      '<span class="terminal-highlight">THG systems, left March 2026</span>',
+      'These are not live processes on this site.',
       '',
-      'Load avg: 0.42, 0.38, 0.35  |  Mem: 2.1G / 4.0G  |  Tasks: 6 running'
+      '  support dashboard        three ticket systems; load 2-5s to under 50ms',
+      '  vip alerting             19 clients, 5-10 OOH incidents a week',
+      '  zabbix onboarding        500+ servers, about 5 minutes',
+      '  disaster recovery        60-second replication, two data centres'
     ],
     fortune: () => {
       const quotes = [
@@ -407,19 +406,19 @@ if (terminalInput && terminalOutput && terminal) {
       const safeFile = escapeHtml(file);
       const files = {
         'about.txt': [
-          'Matt Hodges - Systems Administrator at Fixter',
-          'Infrastructure, access, and automation. Moving into DevOps.',
+          'Matt Hodges - Linux systems administrator',
+          'Systems Administrator at Fixter.',
           'Previously Cloud & Infrastructure Engineer at THG Ingenuity.',
           '',
-          'Six years there, from infrastructure apprentice to L3.'
+          'Hosting, L3 technical support, and Linux administration.'
         ],
         'skills.json': [
           '{',
-          '  "systems": ["Linux", "RHEL", "Rocky", "AlmaLinux"],',
-          '  "automation": ["Ansible", "StackStorm", "Bash", "Python", "PHP"],',
-          '  "monitoring": ["Zabbix", "Nagios", "VictorOps", "Grafana"],',
-          '  "platforms": ["VMware", "OpenStack", "vCloud Director"],',
-          '  "tools": ["Git", "Docker", "Nginx", "Apache", "SQLite"]',
+          '  "linux": ["Linux", "cPanel/WHM", "hosting support"],',
+          '  "networking": ["Networking", "DNS", "SSL/TLS"],',
+          '  "infrastructure": ["Git", "Terraform", "CI/CD", "AWS"],',
+          '  "automation": ["Bash", "Python", "Ansible", "Zabbix"],',
+          '  "admin": ["Jamf", "Apple Business Manager", "Google Workspace", "Jira Service Management"]',
           '}'
         ],
         'contact.md': [
@@ -430,12 +429,8 @@ if (terminalInput && terminalOutput && terminal) {
           'LinkedIn: linkedin.com/in/matt-hodges-7b0642192'
         ],
         '.bash_history': [
-          'ansible-playbook deploy-zabbix.yml --limit production',
-          'tail -f /var/log/vip-to-vo.log',
-          'systemctl status dashboard',
-          'curl -s https://dashboard.internal/api/health | jq .',
+          'ansible-playbook deploy-zabbix.yml',
           'vim /etc/zabbix/zabbix_agentd.conf',
-          'rsync -avz --progress /var/www/dashboard/ slc-backup:dashboard/',
         ],
         '.vimrc': [
           'set number',
@@ -482,9 +477,9 @@ if (terminalInput && terminalOutput && terminal) {
       return recent.map((cmd, i) => `  ${i + 1}  ${escapeHtml(cmd)}`);
     },
     welcome: () => [
-      'Hey! I\'m Matt \u2014 Systems Administrator at Fixter, moving into DevOps.',
+      'Hey! I\'m Matt \u2014 Linux systems administrator.',
       '',
-      'Before that, six years at THG Ingenuity building internal tooling.',
+      'Systems Administrator at Fixter. Before that, six years at THG Ingenuity on hosting and L3 support.',
       'Type <span class="terminal-highlight">help</span> to see available commands.'
     ]
   };
