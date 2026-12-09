@@ -153,7 +153,7 @@ def build_pdf(output_path: str) -> None:
         "Systems Administrator at Fixter since August 2026, in Engineering. The work covers "
         "the Jamf Mac fleet across the UK, France, India, South Africa, Morocco, and "
         "Romania; identity and access for Google Workspace, GitHub, 1Password, and AWS; the IT service "
-        "desk built in this role (Slack /itsd into Jira Service Management); and GDPR exports. AWS "
+        "desk built in this role (Slack /itsd into Jira Service Management); and the company's GDPR requests. AWS "
         "access and IAM are defined in Git and Terraform and applied through CI/CD. AWS coverage "
         "also includes Config, GuardDuty, VPC flow logs, security groups, Security Hub, and database backups.",
         styles["Body"],
@@ -206,7 +206,7 @@ def build_pdf(output_path: str) -> None:
             "Enforced 2FA, retired the shared 1Password vault, and required 2FA for Google Workspace and GitHub. AWS access is granted through Google groups.",
             "Define AWS access and IAM in Git and Terraform, and apply those changes through CI/CD: user groups, deploy permissions, and on-call permissions.",
             "Run AWS security tooling: Config, GuardDuty, VPC flow logs, security groups, Security Hub, and database backups.",
-            "Run the GDPR export and decide what a white-label brand receives before it goes to the DPO.",
+            "Handle the company's GDPR requests, including what a white-label brand receives before it goes to the DPO.",
             "Run a Notion sysadmin hub, a Slack alarms channel, scripted Jamf reconciliation, and certificate-expiry alerts.",
         ],
     )
