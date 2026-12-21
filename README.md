@@ -18,12 +18,14 @@ The source for [matthodges.uk](https://matthodges.uk) — a self-hosted setup co
 
 ## ✨ Site experience
 
-The portfolio pages are static HTML/CSS/JS with no framework, layered with progressive enhancement:
+The portfolio pages are static HTML and CSS with three small scripts and no framework:
 
-- **Flow-field hero** (`js/flow3d.js`) — a Three.js canvas behind the hero, loaded via importmap with a CSS fallback if WebGL or the CDN fails.
-- **Ops HUD** (`js/hud.js`) — terminal-style boot preloader plus a status bar showing session uptime, 3D state, and the current section. Everything shown is real local state.
-- **Motion system** (`js/motion.js`) — scroll progress, 3D card tilt (fine pointers only), scroll reveals, and a two-way link between the interactive terminal (`js/main.js`) and the 3D scene.
-- All motion respects `prefers-reduced-motion`.
+- **Terminal** (`js/terminal.js`) — the homepage centrepiece. `help`, `work`, `changelog`, `homelab`, `roll d20`, `theme` and more; tab completion and history.
+- **Colour schemes** (`js/theme.js`) — phosphor (default), amber, ice, blackout and paper, chosen from the header or with `theme <name>`.
+- **Site script** (`js/main.js`) — mobile menu, contact form, last-deploy line from the GitHub API, optional Uptime Kuma status.
+- Fonts are self-hosted Red Hat Mono and Red Hat Text (`fonts/`, SIL OFL).
+
+Design rules are in [DESIGN.md](DESIGN.md).
 
 ## 🏗️ Structure
 
@@ -32,7 +34,7 @@ The portfolio pages are static HTML/CSS/JS with no framework, layered with progr
 ├── index.html, cv.html, services.html    # Portfolio pages
 ├── projects/                             # Project detail pages
 ├── tools/                                # Browser-based ops tools
-├── css/, js/                             # Shared styles and scripts
+├── css/, js/, fonts/                     # Shared styles, scripts, self-hosted fonts
 ├── files/, images/                       # CV PDF + generator, images
 ├── services/contact-api/                 # FastAPI contact form handler (Dockerised)
 ├── services/support-dashboard-demo/      # Demo support dashboard (Dockerised)

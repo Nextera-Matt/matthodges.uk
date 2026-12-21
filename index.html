@@ -4,352 +4,182 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Matt Hodges – Linux Systems Administrator</title>
-  <meta name="description" content="Linux systems administrator. Six years of hosting and L3 support at THG Ingenuity. Currently Systems Administrator at Fixter." />
+  <meta name="description" content="Linux systems administrator in Manchester. Systems Administrator at Fixter; before that, six years of hosting and L3 support at THG Ingenuity." />
   <meta name="author" content="Matt Hodges" />
+  <meta name="theme-color" content="#0c100f" />
   <link rel="icon" href="/favicon.ico" />
   <link rel="canonical" href="https://matthodges.uk/">
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Matt Hodges – Linux Systems Administrator" />
-  <meta property="og:description" content="Linux systems administrator. Six years of hosting and L3 support at THG Ingenuity. Currently Systems Administrator at Fixter." />
+  <meta property="og:description" content="Linux systems administrator in Manchester. Systems Administrator at Fixter; before that, six years of hosting and L3 support at THG Ingenuity." />
   <meta property="og:url" content="https://matthodges.uk/" />
-  <meta property="og:image" content="/images/og-card.jpg" />
+  <meta property="og:image" content="https://matthodges.uk/images/og-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('theme');if(t&&t!=='phosphor')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="/fonts/red-hat-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/red-hat-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body data-scene="flow">
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
-  <div class="scanlines" aria-hidden="true"></div>
-
-  <div id="boot" class="boot" role="status" aria-label="Loading">
-    <div class="boot-box">
-      <div class="boot-title">matt@portfolio:~</div>
-      <div id="boot-log" class="boot-log"></div>
-    </div>
-  </div>
-
-  <div class="hud" aria-hidden="true">
-    <span id="hud-uptime">up 00:00:00</span>
-    <span class="hud-sep">·</span>
-    <span id="hud-flow">flow: …</span>
-    <span class="hud-sep">·</span>
-    <span id="hud-mood">sec: hero</span>
-  </div>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header id="header">
     <div class="container nav">
-      <a href="/" class="brand">
-        <div class="brand-icon">MH</div>
-        <span>Matt Hodges</span>
-      </a>
-      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <nav id="nav">
+      <a href="/" class="brand" aria-current="page"><span class="tilde" aria-hidden="true">~/</span>matthodges</a>
+      <nav id="nav" aria-label="Main">
         <ul>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="/services">How I Work</a></li>
-          <li><a href="/tools">Tools</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="/cv">CV</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a class="btn primary" href="/files/Matt_Hodges_CV.pdf" target="_blank" rel="noopener">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            CV (PDF)
-          </a></li>
+          <li><a href="/projects">work</a></li>
+          <li><a href="/services">how-i-work</a></li>
+          <li><a href="/tools">tools</a></li>
+          <li><a href="/cv">cv</a></li>
+          <li><a href="#contact">contact</a></li>
         </ul>
       </nav>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </header>
 
-  <main>
-    <section class="hero container hero-3d">
-      <div class="signal-wash" aria-hidden="true"></div>
-      <canvas id="flow3d" class="flow3d" aria-hidden="true"></canvas>
-      <div class="hero-fallback" aria-hidden="true"></div>
-      <div class="hero-content fade-up">
-        <div class="hero-badge"><span class="dot"></span>Linux Systems Administrator • Hosting and L3 support</div>
-        <h1>Linux Systems<br><span class="gradient">Administrator</span></h1>
-        <p class="lede">At THG Ingenuity I provided L3 support across bare metal, VPS, and cloud. I am Systems Administrator at Fixter, in Engineering. The work covers the Jamf Mac fleet, identity and access, the service desk I built, the company's GDPR requests, and AWS access and IAM defined in Git and Terraform and applied through CI/CD.</p>
+  <main id="main">
+    <section class="home-hero container">
+      <div>
+        <h1>Matt Hodges</h1>
+        <p class="lede">Linux sysadmin in Manchester.</p>
+        <p class="lede">Systems Administrator at Fixter. Before that, six years of hosting and L3 support at THG Ingenuity, building the tools the support team used every shift.</p>
         <div class="hero-cta">
-          <a href="#contact" class="btn primary">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-            Get in touch
-          </a>
-          <a href="#projects" class="btn">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-            View projects
-          </a>
-        </div>
-        
-        <div class="terminal interactive" id="terminal">
-          <div class="terminal-header">
-            <span class="terminal-dot red"></span>
-            <span class="terminal-dot yellow"></span>
-            <span class="terminal-dot green"></span>
-            <span class="terminal-title">matt@portfolio:~</span>
-          </div>
-          <div class="terminal-body" id="terminal-output">
-            <div class="terminal-line">
-              <span class="terminal-prompt">$</span>
-              <span class="terminal-cmd">welcome</span>
-            </div>
-            <div class="terminal-line terminal-output">Hey! I'm Matt — Linux systems administrator.</div>
-            <div class="terminal-line terminal-output">Systems Administrator at Fixter. Before that, six years at THG Ingenuity on hosting and L3 support.</div>
-            <div class="terminal-line terminal-output">Type <span class="terminal-highlight">help</span> to see available commands.</div>
-          </div>
-          <div class="terminal-input-line">
-            <span class="terminal-prompt">$</span>
-            <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false" placeholder="Type a command...">
-          </div>
+          <a class="btn primary" href="mailto:contact@matthodges.uk">Email me</a>
+          <a class="btn" href="/files/Matt_Hodges_CV.pdf">CV (PDF)</a>
         </div>
       </div>
-      
-      <a href="#focus" class="scroll-hint" aria-label="Scroll down">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
-        Scroll
-      </a>
-    </section>
 
-    <section id="focus" class="container">
-      <div class="section-header fade-up">
-        <div>
-          <p class="section-kicker">01 · runbook</p>
-          <h2>What I focus on</h2>
+      <div>
+        <div class="term">
+          <div class="term-bar" aria-hidden="true"><span>visitor@matthodges: ~</span><span>bash</span></div>
+          <div class="term-log" id="term-log" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0">
+            <div class="term-entry">
+              <div class="term-cmd"><span class="ps1">visitor<span class="host">@matthodges</span>:~$</span><span>whoami</span></div>
+              <div class="term-out"><strong>Matt Hodges</strong>. Linux sysadmin, Manchester.
+├─ now      sysadmin at Fixter
+├─ before   6 years at THG Ingenuity
+└─ outside  gigs, D&amp;D, the homelab</div>
+            </div>
+            <div class="term-entry">
+              <div class="term-out">Type <span class="hi">help</span> to see what else it does.</div>
+            </div>
+          </div>
+          <form class="term-form" id="term-form" autocomplete="off">
+            <label for="term-input" class="ps1">visitor<span class="host">@matthodges</span>:~$<span class="visually-hidden"> Type a command</span></label>
+            <input id="term-input" class="term-input" type="text" spellcheck="false" autocapitalize="off" enterkeyhint="send">
+          </form>
         </div>
-        <p>Clear outcomes over buzzwords.</p>
-      </div>
-      <div class="focus-grid stagger">
-        <article class="focus-card">
-          <div class="focus-icon">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" pathLength="1"/></svg>
-          </div>
-          <h3>Reliability</h3>
-          <p>Reduce incident noise and surprises with better monitoring, alerting, and runbooks that actually get used.</p>
-        </article>
-        <article class="focus-card">
-          <div class="focus-icon">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" pathLength="1"/></svg>
-          </div>
-          <h3>Automation</h3>
-          <p>Remove toil with scripts and Ansible where it actually pays off. No automation for automation's sake.</p>
-        </article>
-        <article class="focus-card">
-          <div class="focus-icon">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" pathLength="1"/></svg>
-          </div>
-          <h3>Pragmatism</h3>
-          <p>Simple, auditable changes that teams can own and maintain. Solutions that outlast my involvement.</p>
-        </article>
+        <p class="term-try"><span>try</span>
+          <button type="button" data-run="work">work</button>
+          <button type="button" data-run="changelog">changelog</button>
+          <button type="button" data-run="homelab">homelab</button>
+          <button type="button" data-run="roll d20">roll d20</button>
+          <button type="button" data-run="theme">theme</button>
+          <button type="button" data-run="help">help</button>
+        </p>
       </div>
     </section>
 
-    <section id="projects" class="container">
-      <div class="section-header fade-up">
-        <div>
-          <p class="section-kicker">02 · deploy-log</p>
-          <h2>Production Systems</h2>
-        </div>
-        <p>Systems I built and ran in production at THG Ingenuity.</p>
-      </div>
-      
-      <div class="projects-grid stagger">
-        
-          <a href="/projects/support-dashboard" class="project-card">
-          <div class="project-thumb">
-            <img src="/images/dashboard/dashboard-tickets-row.png" alt="Support dashboard ticket queue" loading="lazy">
-            <span class="deploy-chip live">● live</span>
-          </div>
-          <div class="project-body">
-            <div class="project-title">
-              <h3>Support Dashboard</h3>
-              <span class="arrow"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11l6-6m0 0v6m0-6H5"/></svg></span>
-            </div>
-            <p>Team was juggling 3 ticketing systems per shift. Built a unified platform that consolidated them into one view. Page load fell from about 2–5 seconds to under 50ms.</p>
-            <div class="tags">
-              <span class="tag">PHP-FPM</span>
-              <span class="tag">API Integration</span>
-              <span class="tag">Shipped Nov 2024</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="/projects/vip-alerting" class="project-card">
-          <div class="project-thumb" style="background: linear-gradient(135deg, #f59e0b, var(--brand)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
-            VIP Alerting
-            <span class="deploy-chip">● prod</span>
-          </div>
-          <div class="project-body">
-            <div class="project-title">
-              <h3>VIP Alerting & OOH Reporting</h3>
-              <span class="arrow"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11l6-6m0 0v6m0-6H5"/></svg></span>
-            </div>
-            <p>Critical client tickets were getting missed outside business hours. Built automated escalation that catches 5-10 real incidents per week.</p>
-            <div class="tags">
-              <span class="tag">VictorOps API</span>
-              <span class="tag">Automation</span>
-              <span class="tag">19 VIP Clients</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="/projects/zabbix-automation" class="project-card">
-          <div class="project-thumb" style="background: linear-gradient(135deg, var(--accent), #06b6d4); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
-            Zabbix Automation
-            <span class="deploy-chip">● prod</span>
-          </div>
-          <div class="project-body">
-            <div class="project-title">
-              <h3>Zabbix Automation Modernisation</h3>
-              <span class="arrow"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11l6-6m0 0v6m0-6H5"/></svg></span>
-            </div>
-            <p>Monitoring onboarding took 1-2 hours per server and kept breaking on modern OSes. Rebuilt the automation — now 5 minutes, 500+ deployments, zero failures.</p>
-            <div class="tags">
-              <span class="tag">Ansible</span>
-              <span class="tag">Zabbix API</span>
-              <span class="tag">Production</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="/projects/documentation" class="project-card">
-          <div class="project-thumb" style="background: linear-gradient(135deg, #8b5cf6, var(--brand)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
-            Documentation
-            <span class="deploy-chip">● shipped</span>
-          </div>
-          <div class="project-body">
-            <div class="project-title">
-              <h3>Technical Documentation</h3>
-              <span class="arrow"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11l6-6m0 0v6m0-6H5"/></svg></span>
-            </div>
-            <p>All operational knowledge lived in one person's head. Built comprehensive docs that cut onboarding from weeks to days and eliminated single points of failure.</p>
-            <div class="tags">
-              <span class="tag">Knowledge Base</span>
-              <span class="tag">Runbooks</span>
-              <span class="tag">Team Enablement</span>
-            </div>
-          </div>
-        </a>
-
-      </div>
-      <p style="text-align: center; margin-top: 32px;">
-        <a href="/projects" class="btn">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18" height="18"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
-          View all projects
-        </a>
+    <section class="container" aria-labelledby="work-title">
+      <h2 class="path-h" id="work-title"><span class="pre" aria-hidden="true">~/</span>work</h2>
+      <p class="section-intro">What I built at THG Ingenuity that the team ended up relying on every day.</p>
+      <ul class="worklist">
+        <li>
+          <h3 class="name"><a href="/projects/support-dashboard">support-dashboard</a></h3>
+          <p>Three ticketing systems in one queue, with provider status and shift handover alongside. Page loads went from <span class="num">2–5 s</span> to <span class="num">under 50 ms</span>.</p>
+        </li>
+        <li>
+          <h3 class="name"><a href="/projects/vip-alerting">vip-alerting</a></h3>
+          <p>Tickets from 19 priority clients page whoever’s on call, day or night. It catches <span class="num">5–10</span> real incidents a week that used to wait until Monday.</p>
+        </li>
+        <li>
+          <h3 class="name"><a href="/projects/zabbix-automation">zabbix-automation</a></h3>
+          <p>Rebuilt the Ansible onboarding that kept breaking on newer OSes. Adding a server to monitoring went from <span class="num">1–2 hours</span> to <span class="num">about 5 minutes</span>, across 500+ servers.</p>
+        </li>
+        <li>
+          <h3 class="name"><a href="/projects/documentation">documentation</a></h3>
+          <p>Runbooks and a knowledge base for what used to live in one person’s head. Onboarding went from weeks to days.</p>
+        </li>
+      </ul>
+      <p class="more">
+        <a class="btn" href="/projects">All projects</a>
+        <a class="btn" href="/tools">Tools you can run in the browser</a>
       </p>
     </section>
 
-    <section id="about" class="container">
-      <div class="about-grid">
-        <div class="about-content fade-up">
-          <p class="section-kicker">03 · system-info</p>
-          <h2>About me</h2>
-          <p>I have been Systems Administrator at Fixter since August 2026, in Engineering. The work covers the Jamf Mac fleet across the UK, France, India, South Africa, Morocco, and Romania; identity and access for Google Workspace, GitHub, 1Password, and AWS; the IT service desk I built (Slack /itsd into Jira Service Management); and the company's GDPR requests. AWS access and IAM are defined in Git and Terraform and applied through CI/CD. AWS coverage also includes Config, GuardDuty, VPC flow logs, security groups, Security Hub, and database backups.</p>
-          <p>Before this, six years at THG Ingenuity — started as an infrastructure apprentice, worked up through Hosting Support Engineer to Cloud & Infrastructure Engineer, providing L3 support and building the internal tooling the engineering team relied on daily.</p>
-          <div class="about-stats">
-            <div class="stat">
-              <div class="stat-value" data-count="500" data-suffix="+">0+</div>
-              <div class="stat-label"><span class="stat-dot"></span>Servers automated</div>
-            </div>
-            <div class="stat">
-              <div class="stat-value" data-count="3" data-suffix="">0</div>
-              <div class="stat-label"><span class="stat-dot"></span>Systems consolidated</div>
-            </div>
-            <div class="stat">
-              <div class="stat-value" data-count="40" data-suffix="x">0x</div>
-              <div class="stat-label"><span class="stat-dot"></span>Faster dashboard loads</div>
-            </div>
-          </div>
-          <p style="font-size: 13px; color: var(--text-dim); margin: -20px 0 24px;">From 6 years at THG Ingenuity</p>
-          <div class="skills-cloud">
-            <span class="skill" data-tooltip="5+ years — RHEL, Rocky, Ubuntu, CentOS" data-level="expert">Linux</span>
-            <span class="skill" data-tooltip="Version control for infrastructure" data-level="advanced">Git</span>
-            <span class="skill" data-tooltip="Infrastructure as code for AWS access and IAM" data-level="advanced">Terraform</span>
-            <span class="skill" data-tooltip="Pipelines that apply infrastructure changes" data-level="advanced">CI/CD</span>
-            <span class="skill" data-tooltip="3+ years — Playbooks, roles, inventory" data-level="advanced">Ansible</span>
-            <span class="skill" data-tooltip="2+ years — Event-driven automation" data-level="intermediate">StackStorm</span>
-            <span class="skill" data-tooltip="4+ years — Templates, triggers, dashboards" data-level="expert">Zabbix</span>
-            <span class="skill" data-tooltip="5+ years — Migrations, AutoSSL, hardening" data-level="expert">cPanel/WHM</span>
-            <span class="skill" data-tooltip="5+ years — TCP/IP, VLANs, firewalls" data-level="advanced">Networking</span>
-            <span class="skill" data-tooltip="5+ years — Certbot, zone management" data-level="expert">DNS & SSL</span>
-            <span class="skill" data-tooltip="5+ years — Scripting, automation" data-level="expert">Bash</span>
-            <span class="skill" data-tooltip="3+ years — APIs, tooling, scripts" data-level="advanced">Python</span>
-          </div>
+    <section class="container" aria-labelledby="about-title">
+      <h2 class="path-h" id="about-title"><span class="pre" aria-hidden="true">~/</span>about</h2>
+      <div class="about2">
+        <div class="prose">
+          <p>I started at THG Ingenuity as an infrastructure apprentice in 2019 and left in 2026 as a Cloud &amp; Infrastructure Engineer. Most of that was L3 support across bare metal, VPS and cloud: the tickets nobody else could close. The rest was building tools so those shifts hurt less.</p>
+          <p>Now I’m Systems Administrator at Fixter. That covers the Jamf Mac fleet across six countries, identity and access for Google Workspace, GitHub, 1Password and AWS, the IT service desk (I built it: <code>/itsd</code> in Slack opens a Jira Service Management ticket), and the company’s GDPR requests. AWS access lives in Git and Terraform and goes out through CI/CD.</p>
+          <p>I’d rather have fewer alerts that people trust than a dashboard everyone has learned to ignore. More on that in <a href="/services">how I work</a>.</p>
+          <p>Off the clock: gigs (post-hardcore mostly, anywhere from emo to death metal), D&amp;D, and the homelab.</p>
         </div>
-        <div class="about-visual fade-up">
-          <div class="about-card">
-            <div class="code-block">
-              <div class="code-line"><span class="code-num"> 1</span><span class="code-comment"># Recent incident timeline</span></div>
-              <div class="code-line"><span class="code-num"> 2</span><span class="code-key">00:14</span> VIP ticket arrives OOH</div>
-              <div class="code-line"><span class="code-num"> 3</span><span class="code-key">00:14</span> Auto-detected, VictorOps fired</div>
-              <div class="code-line"><span class="code-num"> 4</span><span class="code-key">00:16</span> On-call engineer paged</div>
-              <div class="code-line"><span class="code-num"> 5</span><span class="code-key">00:22</span> Root cause identified</div>
-              <div class="code-line"><span class="code-num"> 6</span><span class="code-key">00:31</span> <span class="code-str">Resolution confirmed</span></div>
-              <div class="code-line"><span class="code-num"> 7</span></div>
-              <div class="code-line"><span class="code-num"> 8</span><span class="code-comment"># Before: noticed Monday morning</span></div>
-              <div class="code-line"><span class="code-num"> 9</span><span class="code-comment"># After:  resolved in 17 minutes</span></div>
-            </div>
-          </div>
-        </div>
+        <ol class="timeline" aria-label="Career">
+          <li><b>Infrastructure Technician Apprentice</b><span>THG Ingenuity · 2019</span></li>
+          <li><b>Hosting Support Engineer</b><span>THG Ingenuity · 2020</span></li>
+          <li><b>Cloud &amp; Infrastructure Engineer</b><span>THG Ingenuity · 2021–2026</span></li>
+          <li><b>Systems Administrator</b><span>Fixter · August 2026 to now</span></li>
+        </ol>
       </div>
     </section>
 
-    <section id="contact">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="contact-info fade-up">
-            <p class="section-kicker">04 · uplink</p>
-            <h2>Get in touch</h2>
-            <p>Have a question about my work, want to discuss infrastructure, or just want to say hello? Drop me a message.</p>
-            <p class="channel-status"><span class="pulse-dot" aria-hidden="true"></span>channel open — messages land directly with me</p>
-            <div class="contact-links">
-              <a href="mailto:contact@matthodges.uk" class="contact-link">
-                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                <span>contact@matthodges.uk</span>
-              </a>
-              <a href="https://github.com/Nextera-Matt" target="_blank" rel="noopener" class="contact-link">
-                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                <span>github.com/Nextera-Matt</span>
-              </a>
-              <a href="https://www.linkedin.com/in/matt-hodges-7b0642192/" target="_blank" rel="noopener" class="contact-link">
-                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                <span>LinkedIn</span>
-              </a>
-            </div>
-          </div>
-          <form id="contact-form" class="contact-form fade-up" action="/api/contact" method="POST" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" autocomplete="name" required>
-              </div>
-              <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" autocomplete="email" required>
-              </div>
+    <section class="container" aria-labelledby="lab-title">
+      <h2 class="path-h" id="lab-title"><span class="pre" aria-hidden="true">~/</span>homelab</h2>
+      <p class="section-intro">Where I try things before they go anywhere near work. Rocky Linux on an OVH VPS. <a href="/projects/homelab">Full write-up</a>.</p>
+      <table class="lab" data-kuma="" data-slug="">
+        <thead><tr><th scope="col">Service</th><th scope="col">What it’s for</th><th scope="col" class="state" hidden>Status</th></tr></thead>
+        <tbody>
+          <tr data-monitor="matthodges.uk"><th scope="row">nginx</th><td class="what">Serves this site. GitHub Actions deploys it on every push to main.</td><td class="state" hidden></td></tr>
+          <tr data-monitor="Zabbix"><th scope="row">Zabbix</th><td class="what">Metrics and alerting, and where Ansible changes get tested first.</td><td class="state" hidden></td></tr>
+          <tr data-monitor="Uptime Kuma"><th scope="row">Uptime Kuma</th><td class="what">Checks from the outside, so a dead Zabbix doesn’t go unnoticed.</td><td class="state" hidden></td></tr>
+          <tr data-monitor="WireGuard"><th scope="row">WireGuard</th><td class="what">The way in to everything else.</td><td class="state" hidden></td></tr>
+        </tbody>
+      </table>
+      <p class="deploy-line" id="deploy-line" hidden></p>
+    </section>
+
+    <section id="contact" class="container" aria-labelledby="contact-title">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2 class="path-h" id="contact-title"><span class="pre" aria-hidden="true">~/</span>contact</h2>
+          <p>Email’s quickest. The form goes to the same inbox.</p>
+          <a class="contact-email" href="mailto:contact@matthodges.uk">contact@matthodges.uk</a>
+          <ul class="contact-links">
+            <li><a href="https://github.com/Nextera-Matt" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/matt-hodges-7b0642192/" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+        <form id="contact-form" class="contact-form" action="/api/contact" method="POST" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
             </div>
             <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" required placeholder="Tell me about your project or challenge..."></textarea>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
             </div>
-            <div class="visually-hidden" aria-hidden="true">
-              <label for="website">Leave empty</label>
-              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-            </div>
-            <p class="form-note">Your details are only used to reply and never shared.</p>
-            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
-            <button type="submit" class="btn primary" style="width: 100%;">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18" height="18"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              Send message
-            </button>
-          </form>
-        </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="website">Leave empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-note">I only use your details to reply. They’re never shared.</p>
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          <button type="submit" class="btn primary">Send message</button>
+        </form>
       </div>
     </section>
   </main>
@@ -357,27 +187,19 @@
   <footer>
     <div class="container footer-content">
       <div class="footer-left">
-        <span>&copy; <span id="year"></span> Matt Hodges</span>
-        <div class="footer-links">
-          <a href="https://github.com/Nextera-Matt" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/matt-hodges-7b0642192/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-        </div>
+        <span>&copy; <span id="year">2026</span> Matt Hodges</span>
+        <ul class="footer-links">
+          <li><a href="mailto:contact@matthodges.uk">email</a></li>
+          <li><a href="https://github.com/Nextera-Matt" rel="noopener">github</a></li>
+          <li><a href="https://www.linkedin.com/in/matt-hodges-7b0642192/" rel="noopener">linkedin</a></li>
+        </ul>
       </div>
-      <div class="footer-right">Last updated: <time datetime="2026-09">Sep 2026</time></div>
+      <div class="footer-right">last updated <time datetime="2026-09">Sep 2026</time></div>
     </div>
   </footer>
 
+  <script src="/js/theme.js"></script>
   <script src="/js/main.js"></script>
-  <script src="/js/motion.js"></script>
-  <script src="/js/hud.js"></script>
-  <script type="module">
-    // Same signal field on every page. If the canvas fails, the CSS wash stays.
-    try { await import('/js/flow3d.js'); document.body.classList.add('has-3d'); }
-    catch (err) { console.warn('flow field disabled:', err?.message || err); }
-  </script>
+  <script src="/js/terminal.js"></script>
 </body>
 </html>
