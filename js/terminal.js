@@ -22,7 +22,6 @@
   const yearsSince = (iso) => Math.floor((Date.now() - new Date(iso)) / (365.25 * 864e5));
 
   const WORK = [
-    ['tavern-vault',      'a d&d table in one browser tab: sheets, map, calls. side project, live'],
     ['support-dashboard', 'three ticket systems in one queue. 2–5 s → under 50 ms'],
     ['vip-alerting',      '19 priority clients, paged out of hours. 5–10 real incidents a week'],
     ['zabbix-automation', 'monitoring onboarding, 1–2 hours → ~5 minutes. 500+ servers'],
@@ -42,10 +41,11 @@
     help: () => [
       'things to try:',
       `  ${hi('whoami')}      who I am`,
-      `  ${hi('work')}        what I've built`,
+      `  ${hi('work')}        what I built at THG`,
       `  ${hi('changelog')}   before and after, in numbers`,
       `  ${hi('now')}         what I do at Fixter`,
       `  ${hi('skills')}      tools I use`,
+      `  ${hi('dnd')}         tavern vault, my d&d table app`,
       `  ${hi('homelab')}     what I run myself`,
       `  ${hi('music')}       what's in my ears`,
       `  ${hi('roll')} d20    roll some dice (2d6+3 works too)`,
