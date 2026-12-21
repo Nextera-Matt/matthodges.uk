@@ -57,9 +57,9 @@
     ],
 
     whoami: () => [
-      '<strong>Matt Hodges</strong>. Linux sysadmin, Manchester.',
-      `├─ now      sysadmin at Fixter`,
-      `├─ before   6 years at THG Ingenuity`,
+      '<strong>Matt Hodges</strong>. Sysadmin, Manchester.',
+      `├─ now      sole IT and sysadmin at Fixter`,
+      `├─ before   nearly 7 years at THG Ingenuity`,
       `└─ outside  gigs, D&D, the homelab`,
     ],
 
@@ -84,22 +84,26 @@
     ],
 
     now: () => [
-      'Systems Administrator at Fixter, since August 2026:',
-      '  jamf mac fleet          UK, France, India, South Africa, Morocco, Romania',
+      'Sole IT and systems administrator at Fixter, since August 2026:',
+      '  jamf mac fleet          60+ Macs and phones, staff in six countries',
       '  identity and access     Google Workspace, GitHub, 1Password, AWS',
-      '  aws                     IAM in Git + Terraform, applied through CI/CD',
+      '  aws access              least privilege, MFA-gated elevation, all in Terraform',
+      '  aws security            Security Hub CIS from 21 failing controls to above 90%',
       '  service desk            /itsd in Slack → Jira Service Management (built it)',
+      '  security                phishing, advisories, incident response',
       "  gdpr                    the company's GDPR requests",
     ],
 
     skills: () => [
-      `linux        RHEL, Rocky, Ubuntu, CentOS · ${yearsSince('2019-08-01')}+ years`,
+      `linux        Rocky, AlmaLinux, RHEL family · ${yearsSince('2019-08-01')}+ years`,
+      'cloud        aws: iam, ecs, cloudfront, security hub, guardduty, ssm',
       'shell        bash, python',
-      'config       ansible, terraform, git, ci/cd',
+      'config       ansible, terraform, git, github actions, ci/cd',
       'monitoring   zabbix, uptime kuma, victorops',
       'hosting      cPanel/WHM, nginx, DNS, SSL',
       'networking   TCP/IP, VLANs, firewalls, wireguard',
       'endpoints    jamf, apple business manager, google workspace',
+      'security     least-privilege iam, mfa, phishing and incident response',
     ],
 
     homelab: () => [
