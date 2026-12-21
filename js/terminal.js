@@ -130,7 +130,7 @@
       'yes. I even built a table for it: tavern vault.',
       `  ${link('https://tavernvault.co.uk/', 'tavernvault.co.uk')}`,
       `  how it's built: ${link('/projects/tavern-vault', '~/projects/tavern-vault')}`,
-      `  source: ${link('https://github.com/Nextera-Matt/dnd-character-vault', 'github.com/Nextera-Matt/dnd-character-vault')}`,
+      `  source: ${link('https://github.com/Nextera-Matt/tavern-vault', 'github.com/Nextera-Matt/tavern-vault')}`,
       `try ${hi('roll d20')}.`,
     ],
 
