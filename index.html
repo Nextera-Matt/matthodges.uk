@@ -137,9 +137,9 @@
       <table class="lab" data-kuma="" data-slug="">
         <thead><tr><th scope="col">Service</th><th scope="col">What it’s for</th><th scope="col" class="state" hidden>Status</th></tr></thead>
         <tbody>
-          <tr data-monitor="matthodges.uk"><th scope="row">nginx</th><td class="what">Serves this site. GitHub Actions deploys it on every push to main.</td><td class="state" hidden></td></tr>
+          <tr data-monitor="matthodges.uk"><th scope="row">nginx</th><td class="what">Serves this site, nexteracloud.tech and Tavern Vault. This site deploys through GitHub Actions on every push to main.</td><td class="state" hidden></td></tr>
           <tr data-monitor="Zabbix"><th scope="row">Zabbix</th><td class="what">Metrics and alerting, and where Ansible changes get tested first.</td><td class="state" hidden></td></tr>
-          <tr data-monitor="Uptime Kuma"><th scope="row">Uptime Kuma</th><td class="what">Checks from the outside, so a dead Zabbix doesn’t go unnoticed.</td><td class="state" hidden></td></tr>
+          <tr data-monitor="Uptime Kuma"><th scope="row">Uptime Kuma</th><td class="what">Checks eight addresses from the outside, so a dead Zabbix doesn’t go unnoticed.</td><td class="state" hidden></td></tr>
           <tr data-monitor="WireGuard"><th scope="row">WireGuard</th><td class="what">The way in to everything else.</td><td class="state" hidden></td></tr>
         </tbody>
       </table>
