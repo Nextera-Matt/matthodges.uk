@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV – Matt Hodges</title>
-  <meta name="description" content="CV for Matt Hodges, Linux systems administrator. Hosting, L3 technical support, and Linux administration from six years at THG Ingenuity. Currently Systems Administrator at Fixter.">
+  <meta name="description" content="CV for Matt Hodges, systems administrator: Linux, AWS and IT. Sole IT and systems administrator at Fixter; before that, nearly seven years at THG Ingenuity.">
   <link rel="icon" href="/favicon.ico">
   <link rel="canonical" href="https://matthodges.uk/cv">
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="CV – Matt Hodges" />
-  <meta property="og:description" content="Linux systems administrator. Six years of hosting and L3 support at THG Ingenuity. Currently Systems Administrator at Fixter." />
+  <meta property="og:description" content="Systems administrator: Linux, AWS and IT. Sole IT and systems administrator at Fixter; before that, nearly seven years at THG Ingenuity." />
   <meta property="og:url" content="https://matthodges.uk/cv" />
   <meta property="og:image" content="/images/og-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -33,6 +33,8 @@
     .cv-section a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
     .cv-section a:hover{color:var(--accent)}
     .skills-grid{display:flex;flex-wrap:wrap;gap:10px}
+    .cv-section h3.skills-group{font-size:15px;margin:20px 0 10px}
+    .cv-section h3.skills-group:first-of-type{margin-top:0}
     .skill-tag{padding:0.2rem 0.6rem;font:500 0.8rem var(--font-mono);color:var(--text-dim);background:var(--bg-elev-2);border-radius:4px}
     
     .contact-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);color:var(--text-dim);transition:color 0.2s var(--transition)}
@@ -40,6 +42,7 @@
     .contact-item:hover{color:var(--text)}
     .contact-item svg{width:20px;height:20px;color:var(--brand);flex-shrink:0}
     .cv-role{break-inside:avoid;page-break-inside:avoid}
+    .cv-role + .cv-role{margin-top:28px}
     @media print{
       header,footer,.menu-toggle,.theme-picker,a.btn,.btn-group,.cv-noprint{display:none !important}
       body,main,.cv-section,.cv-layout{background:#fff !important;color:#000 !important}
@@ -81,7 +84,7 @@
   <main id="main" class="container">
     <section class="hero-page">
       <h1>Matt Hodges</h1>
-      <p class="lede">Linux systems administrator. Hosting, Linux administration, and senior technical support. Ansible and Zabbix sit with that work, where they remove repeat effort.</p>
+      <p class="lede">Systems administrator: Linux, AWS and IT. Manchester, UK.</p>
       <div class="btn-group">
         <a class="btn primary" href="/files/Matt_Hodges_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)
         </a>
@@ -94,8 +97,8 @@
       <div class="cv-main">
         <section class="cv-section fade-up">
           <h2>Summary</h2>
-          <p>Linux systems administrator. Six years at THG Ingenuity, from Infrastructure Technician Apprentice to Hosting Support Engineer, then Cloud & Infrastructure Engineer. L3 support across bare metal, VPS, and cloud, and escalation for critical incidents and VIP clients.</p>
-          <p>Systems Administrator at Fixter since August 2026, in Engineering. The work covers the Jamf Mac fleet across the UK, France, India, South Africa, Morocco, and Romania; identity and access for Google Workspace, GitHub, 1Password, and AWS; the IT service desk built in this role (Slack /itsd into Jira Service Management); and the company's GDPR requests. AWS access and IAM are defined in Git and Terraform and applied through CI/CD. AWS coverage also includes Config, GuardDuty, VPC flow logs, security groups, Security Hub, and database backups.</p>
+          <p>Systems administrator with over six years in Linux, cloud and IT. Currently the sole IT and systems administrator at Fixter, owning end-user IT, identity, security and AWS for staff in six countries and a fleet of 60+ Macs and phones. Took the company&#x27;s AWS Security Hub CIS score above its 90% target and moved every AWS user to least-privilege, MFA-gated access.</p>
+          <p>Previously nearly seven years at THG Ingenuity, progressing from apprentice to Cloud &amp; Infrastructure Engineer: L3 support across bare metal, VPS and cloud, and the escalation point for critical incidents. Works in infrastructure as code (Terraform, Ansible, CI/CD) and documents the work so others can run it.</p>
         </section>
 
         <section class="cv-section fade-up">
@@ -103,29 +106,40 @@
           <div class="cv-role">
             <h3>Systems Administrator</h3>
             <p class="date">Fixter · August 2026 – Present</p>
+            <p>Sole IT and systems administrator for a fully remote company: end-user computing, identity and access, SaaS and suppliers, and security, alongside AWS infrastructure work with the engineering team.</p>
             <ul>
-              <li>Run joiners and leavers, and purchase laptops and peripherals, for staff in the UK, France, India, South Africa, Morocco, and Romania.</li>
-              <li>Manage a Jamf Mac fleet of roughly 60–80 devices in Apple Business Manager, reconciled against the asset register.</li>
-              <li>Built the IT service desk. Slack /itsd opens a Jira Service Management ticket, in place of new GLPI tickets, for joiners, leavers, access, equipment, and GDPR.</li>
-              <li>Enforced 2FA, retired the shared 1Password vault, and required 2FA for Google Workspace and GitHub. AWS access is granted through Google groups.</li>
-              <li>Define AWS access and IAM in Git and Terraform, and apply those changes through CI/CD: user groups, deploy permissions, and on-call permissions.</li>
-              <li>Run AWS security tooling: Config, GuardDuty, VPC flow logs, security groups, Security Hub, and database backups.</li>
-              <li>Handle the company's GDPR requests, including what a white-label brand receives before it goes to the DPO.</li>
-              <li>Run a Notion sysadmin hub, a Slack alarms channel, scripted Jamf reconciliation, and certificate-expiry alerts.</li>
+              <li>Redesigned AWS access for every IAM user in the organisation to least privilege: read-only on production by default, with 30- or 60-minute MFA-gated elevation that raises an alert on every use. No session, elevated or not, can delete production databases, backups or keys.</li>
+              <li>Put emergency deny guardrails live within a day of an access review that found developer and AI-agent credentials could escalate to admin. Verified them with 31 of 31 policy-simulator tests and zero false denials across about 4,900 events the next day, then imported 42 existing IAM resources into Terraform with zero changes and rolled out the new 74-resource access model from a four-person pilot to a full switchover, every change a reviewed pull request.</li>
+              <li>Took the AWS Security Hub CIS score from 21 of 42 controls failing to above its 90% target: fixed the 21 failing controls, turned on GuardDuty, AWS Config and VPC flow logs, patched the bastion for a CVSS 9.8 kernel flaw and closed its public SSH in favour of SSM Session Manager, and cleaned up security groups.</li>
+              <li>Cut AWS waste with no service impact: deleted 1,822 unused container images (85% fewer images under paid vulnerability re-scanning), about 2 TB of orphaned database snapshots and an idle production database, stopped a duplicate audit trail and unused CloudTrail Insights, scaled Kafka services to zero outside production and right-sized a production Fargate task. Bin-packed staging ECS tasks to stop placement failures.</li>
+              <li>Brought up and ran the production AWS stack for an internal leave-management app (ECS Fargate, Aurora, ALB): a repository-scoped OIDC deploy role for GitHub Actions with an approval gate, Secrets Manager, monitoring, and fixes for database resume and IAM permissions. Set up Google Workspace single sign-on (OAuth 2.0 / OpenID Connect), limited to company accounts, including the Google Cloud project and OAuth client. It is now the company&#x27;s leave system.</li>
+              <li>Fixed the shared reusable GitHub Actions deployment workflows and moved three services onto the new version.</li>
+              <li>Replaced the previous ticketing tool with a Jira Service Management desk that staff open from Slack, covering joiners, leavers, access, equipment and GDPR subject-access and deletion requests.</li>
+              <li>Own Google Workspace, Slack, 1Password and GitHub administration and a fleet of 60+ Macs and phones in Jamf and Apple Business Manager, with hardware for staff in the UK, France, India, South Africa, Morocco and Romania.</li>
+              <li>Security lead for incidents and advisories: phishing and invoice-fraud emails (analysis, blocking, NCSC reports), a fleet-wide trust-store fix after a certificate-authority compromise, deployed to every Mac through Jamf and to infrastructure where needed, a mail-routing rule found sending support email past spam and phishing checks on 50+ cases, and exposure checks for 6+ critical advisories in two months, including a compromised AI coding extension.</li>
+              <li>Led work to stop AI coding agents damaging infrastructure: briefed the developers on how agents inherit AWS credentials, which shaped the elevation model, and set up a twice-weekly automated check of critical CVEs against the company&#x27;s repositories.</li>
+              <li>Set up CloudFront distributions, certificates and DNS for a partner brand&#x27;s launch in Poland and Romania, coordinating the DNS handover with the partner&#x27;s team.</li>
+              <li>Built the IT knowledge base for procedures, access and ownership, and a self-service knowledge base for staff.</li>
             </ul>
           </div>
 
           <div class="cv-role">
-            <h3>Cloud & Infrastructure Engineer</h3>
+            <h3>Career break</h3>
+            <p class="date">March 2026 – August 2026</p>
+            <p>Time out after redundancy from THG Ingenuity.</p>
+          </div>
+
+          <div class="cv-role">
+            <h3>Cloud &amp; Infrastructure Engineer</h3>
             <p class="date">THG Ingenuity · November 2021 – March 2026 (4 yrs 5 mos)</p>
             <ul>
-              <li>Provided L3 technical support across bare metal, VPS, and cloud Linux: incidents, hardware diagnostics, firewalls (iptables/nftables), storage (RAID/LVM), DNS/SSL, and application-layer faults. Escalation point for critical incidents and VIP clients.</li>
-              <li>Handled day-to-day infrastructure: OS installs, performance tuning, and customer and internal environments, including eight months with Linux Operations.</li>
-              <li>Built a support dashboard across three ticket systems, with role-based access and a two-tier cache. Page load fell from about 2–5 seconds to under 50ms (about 40x).</li>
-              <li>Built out-of-hours alerting for 19 VIP clients. It caught 5–10 incidents a week, with four escalation tiers, deduplication, and an audit log.</li>
-              <li>Automated Zabbix onboarding with Ansible, from 1–2 hours to about 5 minutes, across 500+ servers. Modern-OS failures on Rocky 9 and AlmaLinux 9 fell to zero.</li>
+              <li>L3 technical support across bare metal, VPS and cloud Linux: incidents, hardware diagnostics, firewalls (iptables/nftables), storage (RAID/LVM), DNS/SSL and application-layer faults. Escalation point for critical incidents and VIP clients.</li>
+              <li>Day-to-day infrastructure: OS installs, performance tuning, and customer and internal environments, including eight months with Linux Operations.</li>
+              <li>Automated Zabbix onboarding with Ansible across 500+ servers, cutting it from 1–2 hours to about 5 minutes. Failures on Rocky 9 and AlmaLinux 9 fell to zero.</li>
+              <li>Built out-of-hours alerting for 19 VIP clients, catching 5–10 real incidents a week, with four escalation tiers, deduplication and an audit log.</li>
+              <li>Built a support dashboard across three ticket systems with role-based access and a two-tier cache. Page load fell from about 2–5 seconds to under 50 ms (about 40x).</li>
               <li>Implemented active-passive disaster recovery with 60-second replication between two data centres, with documented cutover and failback procedures.</li>
-              <li>Wrote runbooks and knowledge-base articles so common work was documented.</li>
+              <li>Wrote runbooks and knowledge-base articles that cut onboarding for new engineers from weeks to days and removed single points of failure in operational knowledge.</li>
             </ul>
           </div>
 
@@ -162,33 +176,68 @@
         <section class="cv-section fade-up">
           <h2>Education & Certifications</h2>
           <ul>
-            <li>Completed the BCS Level 3 Infrastructure Technician apprenticeship.</li>
-            <li>VMware VCTA–DCV. Microsoft MTA (Networking, Cloud, Mobility & Device).</li>
-            <li>Studying towards RHCSA. RHCE coursework is in progress (self-directed labs and coursework).</li>
-          </ul>
+              <li>BCS Level 3 Infrastructure Technician apprenticeship (completed).</li>
+              <li>VMware VCTA–DCV. Microsoft MTA: Networking, Cloud, Mobility and Device.</li>
+              <li>In progress: RHCSA, plus RHCE coursework through self-directed labs.</li>
+            </ul>
         </section>
       </div>
 
       <aside class="cv-sidebar">
         <section class="cv-section fade-up">
           <h2>Skills</h2>
+          <h3 class="skills-group">Cloud and IaC</h3>
           <div class="skills-grid">
-            <span class="skill-tag">Linux</span>
-            <span class="skill-tag">cPanel/WHM</span>
-            <span class="skill-tag">Hosting support</span>
-            <span class="skill-tag">Networking</span>
-            <span class="skill-tag">DNS & SSL</span>
-            <span class="skill-tag">Git</span>
-            <span class="skill-tag">Terraform</span>
-            <span class="skill-tag">CI/CD</span>
             <span class="skill-tag">AWS</span>
+            <span class="skill-tag">IAM</span>
+            <span class="skill-tag">ECS</span>
+            <span class="skill-tag">CloudFront</span>
+            <span class="skill-tag">GuardDuty</span>
+            <span class="skill-tag">Security Hub</span>
+            <span class="skill-tag">Config</span>
+            <span class="skill-tag">Inspector</span>
+            <span class="skill-tag">EventBridge</span>
+            <span class="skill-tag">SSM</span>
+            <span class="skill-tag">Backup</span>
+            <span class="skill-tag">Terraform</span>
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">GitHub Actions</span>
+            <span class="skill-tag">CI/CD</span>
+          </div>
+          <h3 class="skills-group">Linux and infrastructure</h3>
+          <div class="skills-grid">
+            <span class="skill-tag">Linux: Rocky, AlmaLinux, RHEL family</span>
+            <span class="skill-tag">Bare metal and VPS</span>
+            <span class="skill-tag">RAID/LVM</span>
+            <span class="skill-tag">iptables/nftables</span>
+            <span class="skill-tag">Networking</span>
+            <span class="skill-tag">DNS</span>
+            <span class="skill-tag">SSL/TLS</span>
+            <span class="skill-tag">cPanel/WHM</span>
+          </div>
+          <h3 class="skills-group">Automation and monitoring</h3>
+          <div class="skills-grid">
             <span class="skill-tag">Bash</span>
             <span class="skill-tag">Python</span>
             <span class="skill-tag">Ansible</span>
+            <span class="skill-tag">StackStorm</span>
             <span class="skill-tag">Zabbix</span>
+          </div>
+          <h3 class="skills-group">Security and identity</h3>
+          <div class="skills-grid">
+            <span class="skill-tag">Least-privilege IAM</span>
+            <span class="skill-tag">MFA</span>
+            <span class="skill-tag">Google Workspace and Slack administration</span>
+            <span class="skill-tag">1Password</span>
+            <span class="skill-tag">Phishing and incident response</span>
+            <span class="skill-tag">Vulnerability management</span>
+            <span class="skill-tag">GDPR subject-access and deletion requests</span>
+          </div>
+          <h3 class="skills-group">End-user IT</h3>
+          <div class="skills-grid">
             <span class="skill-tag">Jamf</span>
             <span class="skill-tag">Apple Business Manager</span>
-            <span class="skill-tag">Google Workspace</span>
+            <span class="skill-tag">macOS fleet management</span>
             <span class="skill-tag">Jira Service Management</span>
           </div>
         </section>
