@@ -83,6 +83,6 @@ MIT — see [LICENSE](LICENSE).
 
 <div align="center">
 
-**[Matt Hodges](https://matthodges.uk)** · [GitHub](https://github.com/Nextera-Matt) · [LinkedIn](https://www.linkedin.com/in/matt-hodges-7b0642192/)
+**[Matt Hodges](https://matthodges.uk)** · [GitHub](https://github.com/Nextera-Matt) · [LinkedIn](https://www.linkedin.com/in/matt--hodges/)
 
 </div>

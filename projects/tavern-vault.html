@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tavern Vault: a D&amp;D table app – Matt Hodges</title>
+  <meta name="description" content="Tavern Vault: character sheets, a live battle map, initiative, NPCs and calls in one browser tab. A personal project Matt Hodges builds and hosts himself.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="canonical" href="https://matthodges.uk/projects/tavern-vault">
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tavern Vault – Matt Hodges" />
+  <meta property="og:description" content="A D&amp;D table in one browser tab, built and hosted by Matt Hodges." />
+  <meta property="og:url" content="https://matthodges.uk/projects/tavern-vault" />
+  <meta property="og:image" content="/images/og-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0c100f" />
+  <script>try{var t=localStorage.getItem('theme');if(t&&t!=='phosphor')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header id="header">
+    <div class="container nav">
+      <a href="/" class="brand"><span class="tilde" aria-hidden="true">~/</span>matthodges</a>
+      <nav id="nav" aria-label="Main">
+        <ul>
+          <li><a href="/projects" class="active">projects</a></li>
+          <li><a href="/services">how-i-work</a></li>
+          <li><a href="/tools">tools</a></li>
+          <li><a href="/cv">cv</a></li>
+          <li><a href="/#contact">contact</a></li>
+        </ul>
+      </nav>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="project-hero fade-up">
+      <div class="hero-badge">Personal project • Since August 2026 • Live</div>
+      <h1>Tavern Vault</h1>
+      <p class="lede">A whole D&amp;D table in one browser tab: character sheets, a live battle map, initiative, GM-only NPCs, the dice log, and voice and video calls. I build it, host it on my own VPS, and play on it.</p>
+      <div class="tags">
+        <span class="tag">Node.js</span>
+        <span class="tag">Express</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">Next.js</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">WebRTC</span>
+        <span class="tag">GitHub Actions</span>
+      </div>
+      <div class="btn-group" style="margin-top: 24px;">
+        <a href="https://tavernvault.co.uk/" class="btn primary">tavernvault.co.uk</a>
+        <a href="https://github.com/Nextera-Matt/dnd-character-vault" rel="noopener" class="btn">Source on GitHub</a>
+      </div>
+    </section>
+
+    <div class="project-content">
+
+      <section class="card fade-up">
+        <h2>What it is</h2>
+        <p>One account holds every character you play. Everyone in a session can read your sheet, but only you can change it. The GM sees the whole table, players see their side of the screen, and it all updates live.</p>
+        <p>It started in August 2026 as a character vault and grew into the table itself: 118 commits and 28 pull requests by December 2026. The hosted copy is invite-only: a signup code makes an account, and a session’s invite code puts you at its table. Anyone can also run their own copy from the repository.</p>
+      </section>
+
+      <section class="card fade-up">
+        <h2>What’s on the table</h2>
+        <ul>
+          <li><strong>The sheet:</strong> a guided build (species, background, class, ability scores), then level up or down one step at a time for all 12 SRD classes. Edits save themselves, and older versions can be restored.</li>
+          <li><strong>The map:</strong> square-grid scenes with tokens, pins, chat, rolls and the party.</li>
+          <li><strong>Initiative:</strong> one running encounter per session, highest roll first. Players never see tokens on the GM layer.</li>
+          <li><strong>Behind the screen:</strong> GM-only NPC stat blocks seeded from 300+ SRD monsters, and secret rolls. Players see a token’s name and roughly how hurt it is.</li>
+          <li><strong>The compendium:</strong> spells, magic items, weapons, armour, gear and class tables, from SRD 5.2.1.</li>
+          <li><strong>Calls:</strong> voice and video from the table, with background blur run in the browser, and table music the GM can play into the call.</li>
+          <li><strong>Import:</strong> reads Roll20’s 2024 character sheet PDF in the browser; only the parsed sheet is sent.</li>
+        </ul>
+      </section>
+
+      <section class="card fade-up">
+        <h2>How it’s built</h2>
+        <ul>
+          <li><strong>Front end:</strong> Next.js, React, TypeScript and Tailwind, built as a static export that Express serves.</li>
+          <li><strong>API:</strong> Node and Express, with SQLite as the whole database and additive migrations.</li>
+          <li><strong>Live table:</strong> changes are pushed to every open tab over Server-Sent Events. One process keeps that in memory; Redis is there for running a second process.</li>
+          <li><strong>Calls:</strong> WebRTC, relayed through coturn on the same VPS as the app, which keeps the relay close to players in the UK.</li>
+          <li><strong>Media:</strong> map and token files are only sent after a check that you’re in the session, and a GM for GM-layer files.</li>
+        </ul>
+      </section>
+
+      <section class="card fade-up">
+        <h2>How it ships</h2>
+        <p>The hosted copy deploys itself from <code>main</code> through GitHub Actions, the same way this site does:</p>
+        <ol>
+          <li>Every push and pull request runs 15 test suites (API, sheet, level up, combat, NPCs and more) and syntax checks on the server.</li>
+          <li>On <code>main</code>, the Next.js export is built and the server files are copied to the VPS.</li>
+          <li>The database is backed up, the new files are swapped in, the app is restarted, and the deploy checks it answers.</li>
+          <li>If it doesn’t, the old files go back. The server goes first, so a failed server deploy never ships a new front end.</li>
+        </ol>
+        <p>Every night at 3am, a backup script takes a live-safe copy of the database and keeps the last 14 days. Uptime Kuma checks both tavernvault.co.uk and the app from outside, and they show on the <a href="https://nexteracloud.tech/">NexteraCloud status page</a>.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-left">
+        <span>&copy; <span id="year">2026</span> Matt Hodges</span>
+        <ul class="footer-links">
+          <li><a href="mailto:contact@matthodges.uk">email</a></li>
+          <li><a href="https://github.com/Nextera-Matt" rel="noopener">github</a></li>
+          <li><a href="https://www.linkedin.com/in/matt--hodges/" rel="noopener">linkedin</a></li>
+        </ul>
+      </div>
+      <div class="footer-right">last updated <time datetime="2026-12">Dec 2026</time></div>
+    </div>
+  </footer>
+
+  <script src="/js/theme.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

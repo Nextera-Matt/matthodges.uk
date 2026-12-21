@@ -287,6 +287,19 @@ nav#nav a.btn { display: none; }
 .worklist p { margin: 0; color: var(--text-dim); max-width: 46em; }
 .worklist .num { color: var(--text); font-family: var(--font-mono); font-size: 0.94em; white-space: nowrap; }
 @media (max-width: 680px) { .worklist li { grid-template-columns: 1fr; } }
+
+/* Home: the personal project in ~/personal */
+.feature { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem); margin: 0; }
+.feature-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem var(--space-3); margin: 0 0 var(--space-2); }
+.feature .name { font-family: var(--font-mono); font-weight: 600; font-size: var(--step-2); margin: 0; }
+.feature .name a { text-decoration: none; color: var(--text); }
+.feature .name a::before { content: '>'; color: var(--accent); margin-right: 0.6ch; }
+.feature .name a:hover { color: var(--accent); }
+.feature-meta { font-family: var(--font-mono); font-size: var(--step--1); color: var(--text-dim); margin: 0; }
+.feature-pitch { font-size: 1.08rem; margin: 0 0 var(--space-2); max-width: 44em; }
+.feature-facts { margin: 0; padding-left: 1.2em; color: var(--text-dim); max-width: 50em; display: grid; gap: 0.35rem; }
+.feature-facts li::marker { color: var(--accent); }
+.feature .more { margin-top: var(--space-3); }
 .more { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: var(--space-3) 0 0; }
 
 /* ---------- Home: about ---------- */
