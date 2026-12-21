@@ -88,7 +88,28 @@
 
     <section class="container" aria-labelledby="work-title">
       <h2 class="path-h" id="work-title"><span class="pre" aria-hidden="true">~/</span>work</h2>
-      <p class="section-intro">What I built at THG Ingenuity that the team ended up relying on every day.</p>
+      <p class="section-intro">Tavern Vault, the D&amp;D table I build and run myself, and the tools THG Ingenuity’s support team ended up relying on every day.</p>
+
+      <article class="feature" aria-labelledby="tv-title">
+        <div class="feature-head">
+          <h3 class="name" id="tv-title"><a href="/projects/tavern-vault">tavern-vault</a></h3>
+          <p class="feature-meta">side project · since August 2026 · live</p>
+        </div>
+        <p class="feature-pitch">A whole D&amp;D table in one browser tab: character sheets, a live battle map, initiative, GM-only NPCs, the dice log, and voice and video calls.</p>
+        <ul class="feature-facts">
+          <li>Rules from SRD 5.2.1: guided character builds and level-ups for all 12 classes, and 300+ monsters for the GM.</li>
+          <li>Everyone at the table sees changes as they happen, and each player can only edit their own sheet.</li>
+          <li>Node, Express and SQLite behind a Next.js front end. Live updates over Server-Sent Events, calls over WebRTC with a TURN relay.</li>
+          <li>Every push to <code>main</code> runs 15 test suites, backs up the database, deploys to my VPS, and rolls back if the app doesn’t answer.</li>
+        </ul>
+        <p class="more">
+          <a class="btn primary" href="https://tavernvault.co.uk/">tavernvault.co.uk</a>
+          <a class="btn" href="/projects/tavern-vault">How it’s built</a>
+          <a class="btn" href="https://github.com/Nextera-Matt/dnd-character-vault" rel="noopener">Source</a>
+        </p>
+      </article>
+
+      <h3 class="sub-h">At THG Ingenuity</h3>
       <ul class="worklist">
         <li>
           <h3 class="name"><a href="/projects/support-dashboard">support-dashboard</a></h3>
@@ -121,7 +142,7 @@
           <p>Now I’m the sole IT and systems administrator at Fixter, a fully remote company with staff in six countries. That covers 60+ Macs and phones in Jamf, identity and access for Google Workspace, GitHub, 1Password and AWS, the IT service desk (I built it: <code>/itsd</code> in Slack opens a Jira Service Management ticket), security incidents, and the company’s GDPR requests.</p>
           <p>On AWS I moved every user to least-privilege access with MFA-gated elevation, all in Terraform and applied through CI/CD, and took the Security Hub CIS score from 21 failing controls to above its 90% target.</p>
           <p>I’d rather have fewer alerts that people trust than a dashboard everyone has learned to ignore. More on that in <a href="/services">how I work</a>.</p>
-          <p>Off the clock: gigs (post-hardcore mostly, anywhere from emo to death metal), D&amp;D, and the homelab.</p>
+          <p>Off the clock: gigs (post-hardcore mostly, anywhere from emo to death metal), D&amp;D (hence <a href="/projects/tavern-vault">Tavern Vault</a>), and the homelab.</p>
         </div>
         <ol class="timeline" aria-label="Career">
           <li><b>Infrastructure Technician Apprentice</b><span>THG Ingenuity · 2019</span></li>
@@ -198,7 +219,7 @@
           <li><a href="https://www.linkedin.com/in/matt--hodges/" rel="noopener">linkedin</a></li>
         </ul>
       </div>
-      <div class="footer-right">last updated <time datetime="2026-09">Sep 2026</time></div>
+      <div class="footer-right">last updated <time datetime="2026-12">Dec 2026</time></div>
     </div>
   </footer>
 

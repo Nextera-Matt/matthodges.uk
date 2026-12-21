@@ -22,6 +22,7 @@
   const yearsSince = (iso) => Math.floor((Date.now() - new Date(iso)) / (365.25 * 864e5));
 
   const WORK = [
+    ['tavern-vault',      'a d&d table in one browser tab: sheets, map, calls. side project, live'],
     ['support-dashboard', 'three ticket systems in one queue. 2–5 s → under 50 ms'],
     ['vip-alerting',      '19 priority clients, paged out of hours. 5–10 real incidents a week'],
     ['zabbix-automation', 'monitoring onboarding, 1–2 hours → ~5 minutes. 500+ servers'],
@@ -41,7 +42,7 @@
     help: () => [
       'things to try:',
       `  ${hi('whoami')}      who I am`,
-      `  ${hi('work')}        what I built at THG`,
+      `  ${hi('work')}        what I've built`,
       `  ${hi('changelog')}   before and after, in numbers`,
       `  ${hi('now')}         what I do at Fixter`,
       `  ${hi('skills')}      tools I use`,
@@ -126,8 +127,10 @@
     ],
 
     dnd: () => [
-      'yes. I even built a character vault for it:',
-      `  ${link('https://github.com/Nextera-Matt/dnd-character-vault', 'github.com/Nextera-Matt/dnd-character-vault')}`,
+      'yes. I even built a table for it: tavern vault.',
+      `  ${link('https://tavernvault.co.uk/', 'tavernvault.co.uk')}`,
+      `  how it's built: ${link('/projects/tavern-vault', '~/projects/tavern-vault')}`,
+      `  source: ${link('https://github.com/Nextera-Matt/dnd-character-vault', 'github.com/Nextera-Matt/dnd-character-vault')}`,
       `try ${hi('roll d20')}.`,
     ],
 
