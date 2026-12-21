@@ -43,7 +43,7 @@
     <section class="project-hero fade-up">
       <div class="hero-badge">Personal project • Since August 2026 • Live</div>
       <h1>Tavern Vault</h1>
-      <p class="lede">A whole D&amp;D table in one browser tab: character sheets, a live battle map, initiative, GM-only NPCs, the dice log, and voice and video calls. I build it and host it on my own VPS.</p>
+      <p class="lede">A whole D&amp;D table in one browser tab: character sheets, a live battle map, initiative, GM-only NPCs, the dice log, and voice and video calls. I build it, host it on my own VPS, and play on it.</p>
       <div class="tags">
         <span class="tag">Node.js</span>
         <span class="tag">Express</span>
@@ -100,7 +100,7 @@
           <li>The database is backed up, the new files are swapped in, the app is restarted, and the deploy checks it answers.</li>
           <li>If it doesn’t, the old files go back. The server goes first, so a failed server deploy never ships a new front end.</li>
         </ol>
-        <p>Between deploys, a backup script takes live-safe copies of the database and keeps 14 days of them. Uptime Kuma checks both tavernvault.co.uk and the app from outside, and they show on the <a href="https://nexteracloud.tech/">NexteraCloud status page</a>.</p>
+        <p>Every night at 3am, a backup script takes a live-safe copy of the database and keeps the last 14 days. Uptime Kuma checks both tavernvault.co.uk and the app from outside, and they show on the <a href="https://nexteracloud.tech/">NexteraCloud status page</a>.</p>
       </section>
 
     </div>
