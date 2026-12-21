@@ -165,7 +165,7 @@
     contact: () => [
       `email     ${link('mailto:contact@matthodges.uk', 'contact@matthodges.uk')}`,
       `github    ${link('https://github.com/Nextera-Matt', 'github.com/Nextera-Matt')}`,
-      `linkedin  ${link('https://www.linkedin.com/in/matt-hodges-7b0642192/', 'linkedin.com/in/matt-hodges')}`,
+      `linkedin  ${link('https://www.linkedin.com/in/matt--hodges/', 'linkedin.com/in/matt--hodges')}`,
       '',
       `or use the ${link('#contact', 'form at the bottom')}.`,
     ],

@@ -137,7 +137,7 @@ def build_pdf(output_path: str) -> None:
         '<font color="#3b82f6"><a href="mailto:contact@matthodges.uk">contact@matthodges.uk</a></font> &nbsp;•&nbsp; '
         '<font color="#3b82f6"><a href="https://matthodges.uk">matthodges.uk</a></font><br/>'
         '<font color="#3b82f6"><a href="https://github.com/Nextera-Matt">github.com/Nextera-Matt</a></font> &nbsp;•&nbsp; '
-        '<font color="#3b82f6"><a href="https://www.linkedin.com/in/matt-hodges-7b0642192/">linkedin.com/in/matt-hodges-7b0642192</a></font>'
+        '<font color="#3b82f6"><a href="https://www.linkedin.com/in/matt--hodges/">linkedin.com/in/matt--hodges</a></font>'
     )
     story.append(Paragraph(contact, styles["Contact"]))
     story.append(hr())
