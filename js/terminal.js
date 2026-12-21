@@ -109,6 +109,9 @@
       '  uptime kuma  outside-in checks on 8 addresses',
       '  wireguard    the way in to everything else',
       '',
+      'sites on it: this one, nexteracloud.tech, tavern vault (a d&d table app)',
+      'and a password-protected gig archive.',
+      '',
       `write-up: ${link('/projects/homelab', '~/projects/homelab')}`,
     ],
 
