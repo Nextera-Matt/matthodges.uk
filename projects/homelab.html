@@ -50,6 +50,7 @@
         <span class="tag">WireGuard</span>
         <span class="tag">Rocky Linux</span>
         <span class="tag">Nginx</span>
+        <span class="tag">Node.js</span>
       </div>
     </section>
 
@@ -82,8 +83,18 @@
             <figcaption style="color: var(--text-dim); font-size: 14px; margin-top: 8px;">Public status page for quick availability checks.</figcaption>
           </figure>
         </div>
+        <p>It checks eight addresses over HTTPS:</p>
         <ul>
-          <li>Monitors public endpoints: portfolio, staging, WireGuard UI, Zabbix</li>
+          <li><a href="https://matthodges.uk/">matthodges.uk</a>: this site</li>
+          <li><a href="https://nexteracloud.tech/">nexteracloud.tech</a>: the lab's own page</li>
+          <li><a href="https://tavernvault.co.uk/">tavernvault.co.uk</a>: the public site for Tavern Vault, a D&amp;D table app</li>
+          <li><a href="https://dnd.tavernvault.co.uk/">dnd.tavernvault.co.uk</a>: the Tavern Vault app itself</li>
+          <li>dnd.matthodges.uk: the app's old address, now a redirect, checked so old links keep working</li>
+          <li>gigs.matthodges.uk: a password-protected archive, so a 401 counts as up</li>
+          <li><a href="https://monitor.nexteracloud.tech/">monitor.nexteracloud.tech</a>: Uptime Kuma itself</li>
+          <li>zabbix.nexteracloud.tech: the Zabbix front end</li>
+        </ul>
+        <ul>
           <li>Notifications grouped with minimum intervals to avoid noise</li>
           <li>Together with Zabbix, covers both internal metrics and external reachability</li>
         </ul>
@@ -110,12 +121,13 @@
       </section>
 
       <section class="card fade-up" id="hosting">
-        <h2>Web Hosting (This Site)</h2>
-        <p style="color: var(--text-dim); margin: 0 0 16px;">This portfolio runs on an OVH VPS with Rocky Linux and Nginx — no cPanel, no frameworks. Deliberately simple so it's easy to maintain and fast to load.</p>
+        <h2>Web Hosting</h2>
+        <p style="color: var(--text-dim); margin: 0 0 16px;">Rocky Linux and Nginx on OVH serve everything above: this portfolio, nexteracloud.tech, the gig archive, and Tavern Vault (a Node app behind Nginx, with its public site on the apex and the app on dnd.tavernvault.co.uk). No cPanel. This portfolio has no framework either: deliberately simple so it's easy to maintain and fast to load.</p>
         <ul>
           <li>Let's Encrypt SSL with auto-renewal</li>
           <li>Security headers, IP-based rate limiting, honeypot spam protection</li>
-          <li>Static HTML with a single CSS file and vanilla JS — nothing to compile or deploy</li>
+          <li>This site: static HTML with a single CSS file and vanilla JS, nothing to compile</li>
+          <li>This site, the gig archive and Tavern Vault deploy through GitHub Actions on a push to main</li>
         </ul>
       </section>
 

@@ -104,9 +104,9 @@
 
     homelab: () => [
       'rocky linux on an OVH VPS:',
-      '  nginx        serves this site, deployed by github actions',
+      '  nginx        serves this site, nexteracloud.tech and tavern vault',
       '  zabbix       metrics and alerting; where ansible changes get tested',
-      '  uptime kuma  outside-in checks',
+      '  uptime kuma  outside-in checks on 8 addresses',
       '  wireguard    the way in to everything else',
       '',
       `write-up: ${link('/projects/homelab', '~/projects/homelab')}`,
